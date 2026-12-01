@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOK-N-ROLL | Online Food Ordering</title>
+<title>WOK-N-ROLL | Online Ordering</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -12,11 +12,8 @@
   --ink:#1e2430;
   --muted:#6c7480;
   --brand:#e85d2a;
-  --brand2:#ff8b50;
   --bg:#fff8f2;
-  --card:#fff;
   --line:#eee5dd;
-  --green:#26834a
 }
 *{box-sizing:border-box}
 body{
@@ -24,35 +21,34 @@ body{
   font-family:system-ui,-apple-system,"Segoe UI",sans-serif
 }
 header{
-  padding:16px;display:flex;align-items:center;
-  justify-content:space-between;background:#fff;
-  position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)
+  padding:16px;display:flex;align-items:center;justify-content:space-between;
+  background:#fff;position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)
 }
 .logo{font-weight:1000;font-size:24px;letter-spacing:1px;color:var(--brand)}
 .logo small{display:block;font-size:10px;letter-spacing:3px;color:var(--ink)}
 button{border:0;cursor:pointer;font-weight:700;border-radius:12px;padding:11px 15px}
+button:disabled{opacity:.6;cursor:not-allowed}
 .cartBtn,.primary{background:var(--brand);color:white}
 .hero{
-  max-width:1100px;margin:24px auto;padding:34px 24px;
-  border-radius:24px;background:linear-gradient(120deg,#ffeadb,#fff2e9);
+  max-width:1100px;margin:24px auto;padding:34px 24px;border-radius:24px;
+  background:linear-gradient(120deg,#ffeadb,#fff2e9);
   display:flex;align-items:center;justify-content:space-between;gap:20px
 }
 .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.08;margin:0 0 12px}
 .hero p{color:var(--muted);margin:0}
-.hero .tag{
+.tag{
   display:inline-block;background:#fff;color:var(--brand);
   font-weight:800;border-radius:999px;padding:6px 10px;margin-bottom:12px
 }
 .heroArt{font-size:clamp(60px,12vw,110px)}
 main{max-width:1100px;margin:auto;padding:0 18px 50px}
-.heading{display:flex;align-items:end;justify-content:space-between;margin:20px 0}
+.heading{margin:20px 0}
 .heading h2{margin:0;font-size:27px}
 .heading p{color:var(--muted);margin:4px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .item{
-  background:white;border:1px solid var(--line);border-radius:18px;
-  overflow:hidden;display:flex;flex-direction:column;
-  box-shadow:0 5px 20px #31130008
+  background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 5px 20px #31130008
 }
 .photo{
   height:165px;background:#f2e7df;display:grid;place-items:center;
@@ -67,7 +63,7 @@ main{max-width:1100px;margin:auto;padding:0 18px 50px}
 .add{background:#fff0e8;color:var(--brand);padding:9px 12px}
 .empty{
   grid-column:1/-1;text-align:center;padding:40px;
-  background:white;border-radius:16px;color:var(--muted)
+  background:#fff;border-radius:16px;color:var(--muted)
 }
 .cartPanel{
   position:fixed;inset:0;background:#0006;z-index:5;
@@ -75,17 +71,16 @@ main{max-width:1100px;margin:auto;padding:0 18px 50px}
 }
 .cartPanel.open{display:flex}
 .drawer{
-  width:min(430px,100%);background:white;height:100%;
+  width:min(430px,100%);background:#fff;height:100%;
   padding:20px;overflow:auto;box-shadow:-10px 0 30px #0002
 }
 .drawerTop{display:flex;justify-content:space-between;align-items:center}
 .drawerTop h2{margin:0}
 .close{background:#f3f3f3}
 .cartLine{
-  display:flex;gap:12px;align-items:center;
-  border-bottom:1px solid var(--line);padding:14px 0
+  display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0
 }
-.cartLine .lineInfo{flex:1}
+.lineInfo{flex:1}
 .lineInfo strong{display:block}
 .qty{display:flex;align-items:center;gap:8px}
 .qty button{padding:5px 9px;background:#f5f1ed}
@@ -99,25 +94,26 @@ main{max-width:1100px;margin:auto;padding:0 18px 50px}
   display:none;align-items:center;justify-content:center;padding:16px
 }
 .modal.open{display:flex}
-.formBox{width:min(460px,100%);background:white;border-radius:20px;padding:20px}
+.formBox{width:min(460px,100%);background:#fff;border-radius:20px;padding:20px;max-height:95vh;overflow:auto}
 .formBox h2{margin-top:0}
 .formBox label{display:block;font-size:14px;font-weight:700;margin:12px 0 5px}
-.formBox input,.formBox textarea{
-  width:100%;padding:12px;border:1px solid #ddd;
-  border-radius:10px;font:inherit
+.formBox input{
+  width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font:inherit
 }
-.formBox textarea{min-height:80px;resize:vertical}
 .formActions{display:flex;gap:10px;margin-top:16px}
 .formActions button{flex:1}
-.status{margin:14px 0;padding:12px;border-radius:10px;display:none}
+.status{margin:14px 0;padding:12px;border-radius:10px;display:none;overflow-wrap:anywhere}
 .status.show{display:block}
 .status.ok{background:#e8f6ee;color:#17643a}
 .status.err{background:#fff0ef;color:#a52d24}
-.note{font-size:12px;color:var(--muted);margin-top:12px}
+.note{font-size:12px;color:var(--muted);margin-top:8px}
+.pickupNotice{
+  background:#fff3e9;border:1px solid #ffdbc5;border-radius:12px;
+  padding:12px;margin:14px 0;font-size:14px
+}
 .tracking{
-  max-width:1100px;margin:18px auto 28px;padding:18px;
-  background:#fff;border:1px solid var(--line);border-radius:18px;
-  box-shadow:0 5px 20px #31130008
+  max-width:1100px;margin:18px auto 28px;padding:18px;background:#fff;
+  border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px #31130008
 }
 .tracking h2{margin:0 0 8px}
 .trackingId{font-weight:800;color:var(--brand);overflow-wrap:anywhere}
@@ -146,7 +142,6 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -159,19 +154,17 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
 
 <section class="hero">
   <div>
-    <div class="tag">Fresh • Tasty • Delivered</div>
+    <div class="tag">Fresh • Tasty • Ready for Pickup</div>
     <h1>Welcome to<br>WOK-N-ROLL!</h1>
-    <p>আজ কী খেতে ইচ্ছে করছে? পছন্দের খাবার বেছে অর্ডার করুন।</p>
+    <p>পছন্দের খাবার বেছে অর্ডার করুন এবং দোকান থেকে সংগ্রহ করুন।</p>
   </div>
   <div class="heroArt">🍜🥡</div>
 </section>
 
 <main>
   <div class="heading">
-    <div>
-      <h2>🍽️ WOK-N-ROLL Menu</h2>
-      <p>পছন্দের খাবার কার্টে যোগ করুন</p>
-    </div>
+    <h2>🍽️ WOK-N-ROLL Menu</h2>
+    <p>পছন্দের খাবার কার্টে যোগ করুন</p>
   </div>
   <div id="menuGrid" class="grid">
     <div class="empty">মেনু লোড হচ্ছে…</div>
@@ -195,28 +188,38 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
     <div id="cartItems"></div>
     <div class="total"><span>মোট</span><span id="cartTotal">₹0.00</span></div>
     <button class="primary checkout" id="checkoutBtn">Checkout</button>
-    <p class="note">অর্ডার দেওয়ার আগে কার্টে খাবারের সংখ্যা পরিবর্তন করতে পারবেন।</p>
+    <p class="note">অর্ডারের আগে খাবারের সংখ্যা পরিবর্তন করতে পারবেন।</p>
   </div>
 </div>
 
 <div class="modal" id="checkoutModal">
   <div class="formBox">
-    <h2>WOK-N-ROLL অর্ডার কনফার্ম</h2>
+    <h2>WOK-N-ROLL অর্ডার</h2>
+
+    <div class="pickupNotice">
+      🏪 <strong>Shop Pickup Only</strong><br>
+      হোম ডেলিভারি নেই। অর্ডার দোকান থেকে সংগ্রহ করতে হবে।
+    </div>
+
     <form id="orderForm">
-      <label>আপনার নাম</label>
-      <input name="name" required placeholder="নাম লিখুন">
+      <label for="customerName">আপনার নাম *</label>
+      <input id="customerName" name="name" required maxlength="100"
+        placeholder="আপনার নাম লিখুন" autocomplete="name">
 
-      <label>মোবাইল নম্বর</label>
-      <input name="phone" required type="tel" placeholder="ফোন নম্বর লিখুন">
+      <label for="customerPhone">১০ সংখ্যার মোবাইল নম্বর *</label>
+      <input id="customerPhone" name="phone" required type="tel"
+        inputmode="numeric" autocomplete="tel-national"
+        maxlength="10" minlength="10" pattern="[6-9][0-9]{9}"
+        placeholder="9876543210"
+        title="৬, ৭, ৮ বা ৯ দিয়ে শুরু ১০ সংখ্যার মোবাইল নম্বর দিন">
 
-      <label>ডেলিভারি ঠিকানা</label>
-      <textarea name="address" required placeholder="সম্পূর্ণ ঠিকানা লিখুন"></textarea>
+      <p class="note">ভারতীয় মোবাইল নম্বর দিন (১০ সংখ্যা, ৬–৯ দিয়ে শুরু)।</p>
 
       <div id="orderStatus" class="status"></div>
 
       <div class="formActions">
         <button type="button" class="close" id="cancelCheckout">Cancel</button>
-        <button class="primary" type="submit">অর্ডার দিন</button>
+        <button class="primary" type="submit" id="submitOrder">অর্ডার কনফার্ম করুন</button>
       </div>
     </form>
   </div>
@@ -225,16 +228,17 @@ footer{text-align:center;padding:28px;color:var(--muted);font-size:13px}
 <footer>
   <div class="brandFooter">WOK-N-ROLL</div>
   <div>Fresh • Hot • Delicious</div>
+  <div>🏪 Shop Pickup Only — No Home Delivery</div>
   <div>© WOK-N-ROLL. All rights reserved.</div>
 </footer>
 
 <script>
-/* SUPABASE CONNECTION */
+/* SUPABASE */
 const SUPABASE_URL='https://xhaismjhxkqlwrzvyevp.supabase.co';
 const SUPABASE_KEY='sb_publishable_jblrjEPnNMv5hlIzPUmpnQ_htQTnGrB';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* APP DATA */
+/* DATA */
 let menu=[];
 let cart={};
 const fmt=n=>'₹'+Number(n||0).toFixed(2);
@@ -245,7 +249,7 @@ function esc(s){
   }[c]));
 }
 
-/* LOAD MENU FROM DATABASE */
+/* MENU LOAD */
 async function loadMenu(){
   const grid=document.getElementById('menuGrid');
   const {data,error}=await db.from('menu_items')
@@ -261,7 +265,7 @@ async function loadMenu(){
   menu=data||[];
 
   if(!menu.length){
-    grid.innerHTML='<div class="empty">এখন কোনো খাবার পাওয়া যাচ্ছে না। অ্যাডমিনে মেনু যোগ করুন।</div>';
+    grid.innerHTML='<div class="empty">এখন কোনো খাবার পাওয়া যাচ্ছে না।</div>';
     return;
   }
 
@@ -284,7 +288,7 @@ async function loadMenu(){
   `).join('');
 }
 
-/* ADD ITEM */
+/* ADD TO CART */
 document.getElementById('menuGrid').addEventListener('click',e=>{
   const btn=e.target.closest('[data-add]');
   if(!btn)return;
@@ -340,7 +344,7 @@ document.getElementById('cartItems').addEventListener('click',e=>{
   changeItem(btn.dataset.change,Number(btn.dataset.delta));
 });
 
-/* CART AND CHECKOUT OPEN/CLOSE */
+/* CART / CHECKOUT */
 const panel=document.getElementById('cartPanel');
 const modal=document.getElementById('checkoutModal');
 
@@ -363,6 +367,13 @@ document.getElementById('checkoutBtn').onclick=()=>{
 document.getElementById('cancelCheckout').onclick=()=>modal.classList.remove('open');
 modal.addEventListener('click',e=>{
   if(e.target===modal)modal.classList.remove('open');
+});
+
+/* PHONE INPUT: DIGITS ONLY, MAX 10 */
+const phoneInput=document.getElementById('customerPhone');
+
+phoneInput.addEventListener('input',()=>{
+  phoneInput.value=phoneInput.value.replace(/\D/g,'').slice(0,10);
 });
 
 /* ORDER TRACKING */
@@ -443,18 +454,38 @@ function startOrderTracking(orderId){
   });
 }
 
-/* RESTORE LAST ORDER TRACKING */
+/* RESTORE PREVIOUS TRACKING */
 const savedTrackingId=sessionStorage.getItem('wok_n_roll_last_order_id');
 if(savedTrackingId)startOrderTracking(savedTrackingId);
 
-/* PLACE REAL ORDER THROUGH SUPABASE RPC */
+/* PLACE ORDER */
 document.getElementById('orderForm').addEventListener('submit',async e=>{
   e.preventDefault();
 
   const form=e.target;
   const status=document.getElementById('orderStatus');
-  const submitBtn=form.querySelector('[type="submit"]');
+  const submitBtn=document.getElementById('submitOrder');
 
+  const formData=new FormData(form);
+  const customerName=String(formData.get('name')||'').trim();
+  const customerPhone=String(formData.get('phone')||'').trim();
+
+  /* VALIDATE NAME */
+  if(!customerName){
+    status.className='status show err';
+    status.textContent='আপনার নাম লিখুন।';
+    return;
+  }
+
+  /* VALIDATE INDIAN MOBILE NUMBER */
+  if(!/^[6-9]\d{9}$/.test(customerPhone)){
+    status.className='status show err';
+    status.textContent='সঠিক ১০ সংখ্যার ভারতীয় মোবাইল নম্বর দিন (৬–৯ দিয়ে শুরু)।';
+    phoneInput.focus();
+    return;
+  }
+
+  /* VALIDATE CART */
   if(!Object.keys(cart).length){
     status.className='status show err';
     status.textContent='কার্ট খালি। খাবার যোগ করে আবার চেষ্টা করুন।';
@@ -465,12 +496,6 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
   status.textContent='অর্ডার পাঠানো হচ্ছে…';
   submitBtn.disabled=true;
 
-  /* Safely read input values using FormData */
-  const formData=new FormData(form);
-  const customerName=String(formData.get('name')||'').trim();
-  const customerPhone=String(formData.get('phone')||'').trim();
-  const customerAddress=String(formData.get('address')||'').trim();
-
   const items=Object.entries(cart).map(([id,quantity])=>({
     menu_item_id:id,
     quantity
@@ -480,7 +505,7 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
     const {data,error}=await db.rpc('place_order',{
       p_customer_name:customerName,
       p_customer_phone:customerPhone,
-      p_customer_address:customerAddress,
+      p_customer_address:'Shop Pickup',
       p_cart:items
     });
 
@@ -488,30 +513,31 @@ document.getElementById('orderForm').addEventListener('submit',async e=>{
 
     const result=Array.isArray(data)?data[0]:data;
     if(!result||!result.order_id){
-      throw new Error('Order ID পাওয়া যায়নি। Database function response চেক করুন।');
+      throw new Error('Order ID পাওয়া যায়নি। Database response চেক করুন।');
     }
 
     status.className='status show ok';
     status.textContent=`অর্ডার সফল! Order ID: ${result.order_id} | মোট: ${fmt(result.total_amount)}`;
 
     startOrderTracking(result.order_id);
+
     cart={};
     renderCart();
     form.reset();
 
     setTimeout(()=>{
       modal.classList.remove('open');
-    },2500);
+    },3000);
 
   }catch(error){
     status.className='status show err';
-    status.textContent='অর্ডার জমা হয়নি: '+(error.message||'Unknown error');
+    status.textContent='অর্ডার জমা হয়নি: '+(error.message||'আবার চেষ্টা করুন');
   }finally{
     submitBtn.disabled=false;
   }
 });
 
-/* INITIALIZE */
+/* START */
 loadMenu();
 renderCart();
 </script>
